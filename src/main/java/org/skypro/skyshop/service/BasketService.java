@@ -26,7 +26,7 @@ public class BasketService {
     public void addProduct (UUID id) {
         Product product = storageService.getProductById(id)
                 .orElseThrow(() -> new NoSuchProductException("Продукт с id " + id + " не найден"));
-        productBasket.addProduct(product.getId());
+        productBasket.addProduct(id);
     }
 
     public UserBasket getUserBasket() {
